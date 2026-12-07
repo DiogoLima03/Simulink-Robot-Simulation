@@ -2,7 +2,7 @@
 clearvars; close all; clc;
 
 % --- User Configuration ---
-runName = 'run_nominal';   % Change to any saved result file in results/ (with or without .mat)
+runName = 'run_sim_nominal';   % Change to any saved result file in results/ (with or without .mat)
 
 % 1. Resolve path to saved result file
 analysisDir = fileparts(mfilename('fullpath'));
