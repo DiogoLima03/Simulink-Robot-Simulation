@@ -28,9 +28,9 @@ function startup()
         cd(workDir);
     end
 
-    % 6. Open main Simulink model if it isn't already open
-    if ~bdIsLoaded('main')
-        open_system('main');
+    % 6. Open simulink_main Simulink model if it isn't already open
+    if ~bdIsLoaded('simulink_main')
+        open_system('simulink_main');
     end
 
     fprintf('[SCARARobot] Workspace initialized.\n');
