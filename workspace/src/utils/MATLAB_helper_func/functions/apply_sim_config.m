@@ -1,4 +1,8 @@
-function apply_sim_config(config, paramFile)
+function config = apply_sim_config(config, paramFile)
+%APPLY_SIM_CONFIG Create the variant selectors, run the parameter file and return the full config.
+%   config = apply_sim_config(default_config(), 'default_params')
+%   Set the modes (config.sim.mode.*) BEFORE calling it. The full config is also left in the base
+%   workspace, where the model reads it.
     arguments
         config (1,1) struct
         paramFile {mustBeTextScalar} = "default_params"
@@ -9,7 +13,7 @@ function apply_sim_config(config, paramFile)
 
     % Verify the parameter file exists on the MATLAB path before running
     if exist(paramScriptName, 'file') ~= 2 && exist(paramScriptName, 'file') ~= 6
-        error('[SCARARobot] Parameter file "%s" not found on the MATLAB path.', paramScriptName);
+        error('%s Parameter file "%s" not found on the MATLAB path.', project_tag(), paramScriptName);
     end
 
     % 1. Create Simulink.VariantControl objects for all variant subsystems

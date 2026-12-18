@@ -17,7 +17,7 @@ function startup()
 
     % Add to path usable function and files
     addpath(genpath(fullfile(workDir, 'src')));
-    addpath(fullfile(workDir, 'experiments'));
+    addpath(genpath(fullfile(workDir, 'experiments')));   % experiments/<robot>/run_*.m
     addpath(fullfile(workDir, 'analysis'));
 
     % Checks if user has the right dependencies
@@ -33,5 +33,5 @@ function startup()
         open_system('simulink_main');
     end
 
-    fprintf('[SCARARobot] Workspace initialized.\n');
+    fprintf('%s Workspace initialized.\n', project_tag());
 end

@@ -17,8 +17,10 @@ function shortPath = log_saved_result(outFile, callerName)
     % Resolve '..' into a canonical path
     canonicalFile = char(java.io.File(outFile).getCanonicalPath());
 
-    % Trim everything before the project root folder
-    anchor = '2 Link SCARA Controller';
+    % Trim everything before the repository folder (any copy of the template)
+    % this file is in <repo>/workspace/src/utils/MATLAB_helper_func/functions
+    repoRoot = char(java.io.File(fullfile(fileparts(mfilename('fullpath')), '..', '..', '..', '..', '..')).getCanonicalPath());
+    [~, anchor] = fileparts(repoRoot);
     idx = strfind(canonicalFile, anchor);
     if ~isempty(idx)
         shortPath = canonicalFile(idx(1):end);

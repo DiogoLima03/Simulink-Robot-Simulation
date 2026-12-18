@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Created by="Diogo Lima" from="Onshape" on="12/18/26||15:16:19" using="Simscape Multibody Exporter"/>
+  <ModelUnits length="millimeter" mass="kilogram"/>
+  <DataUnits length="meter" mass="kilogram"/>
+  <RootAssembly name="SCARA_2_Link" uid="76d9ddc8e7e4e2dcb128f04f" version="w-f4cc98c266b792423333e8d5">
+    <InstanceTree>
+      <Instance entityUid="JFD*:*58de8152ff5a144944b4cbbd" grounded="true" name="Base-1__&lt;Arm_1>-&lt;Mirror1> &lt;1>" uid="MQAq5XUtFP45PbiYx">
+        <Transform>
+          <Rotation>1.000000000 0.000000000 0.000000000 0.000000000 1.000000000 0.000000000 0.000000000 0.000000000 1.000000000 </Rotation>
+          <Translation>-0.013357214 0.046566913 -0.566082577 </Translation>
+        </Transform>
+      </Instance>
+      <Instance entityUid="JFL*:*58de8152ff5a144944b4cbbd" name="Arm_1-1 &lt;1>" uid="MYyEVuD/sN6Pzze6W">
+        <Transform>
+          <Rotation>1.000000000 0.000000000 0.000000000 0.000000000 0.707731864 0.706481145 0.000000000 -0.706481145 0.707731864 </Rotation>
+          <Translation>0.000000000 -0.070648115 -0.015773186 </Translation>
+        </Transform>
+      </Instance>
+      <Instance entityUid="JFH*:*58de8152ff5a144944b4cbbd" name="Arm_2-1 &lt;1>" uid="Myf+iD9W6lgFAkUDh">
+        <Transform>
+          <Rotation>1.000000000 0.000000000 0.000000000 0.000000000 -0.706481145 0.707731864 0.000000000 -0.707731864 -0.706481145 </Rotation>
+          <Translation>0.000000000 -0.071523618 0.974175920 </Translation>
+        </Transform>
+      </Instance>
+    </InstanceTree>
+    <Constraints/>
+    <Joints>
+      <Revolute name="Revolute1">
+        <BaseFrame>
+          <InstancePath>
+            <Uid>MQAq5XUtFP45PbiYx</Uid>
+          </InstancePath>
+          <Transform>
+            <Rotation>0.000000000 0.000000000 1.000000000 1.000000000 0.000000000 0.000000000 0.000000000 1.000000000 0.000000000 </Rotation>
+            <Translation>0.040857214 -0.046566913 0.621082577 </Translation>
+          </Transform>
+        </BaseFrame>
+        <FollowerFrame>
+          <InstancePath>
+            <Uid>MYyEVuD/sN6Pzze6W</Uid>
+          </InstancePath>
+          <Transform>
+            <Rotation>0.000000000 0.000000000 1.000000000 1.000000000 0.000000000 0.000000000 0.000000000 1.000000000 0.000000000 </Rotation>
+            <Translation>0.027500000 0.000000000 0.100000000 </Translation>
+          </Transform>
+        </FollowerFrame>
+      </Revolute>
+      <Revolute name="Revolute2">
+        <BaseFrame>
+          <InstancePath>
+            <Uid>MYyEVuD/sN6Pzze6W</Uid>
+          </InstancePath>
+          <Transform>
+            <Rotation>0.000000000 0.000000000 1.000000000 0.000000000 1.000000000 -0.000000000 -1.000000000 0.000000000 -0.000000000 </Rotation>
+            <Translation>0.030000000 0.000000000 0.700000000 </Translation>
+          </Transform>
+        </BaseFrame>
+        <FollowerFrame>
+          <InstancePath>
+            <Uid>Myf+iD9W6lgFAkUDh</Uid>
+          </InstancePath>
+          <Transform>
+            <Rotation>0.000000000 0.000000000 1.000000000 1.000000000 0.000000000 0.000000000 0.000000000 1.000000000 0.000000000 </Rotation>
+            <Translation>0.030000000 0.000000000 0.700000000 </Translation>
+          </Transform>
+        </FollowerFrame>
+      </Revolute>
+    </Joints>
+  </RootAssembly>
+  <Assemblies/>
+  <Parts>
+    <Part name="Arm_1-1" uid="JFL*:*58de8152ff5a144944b4cbbd">
+      <ModelUnits length="millimeter" mass="kilogram"/>
+      <MassProperties>
+        <Mass>2.63930495</Mass>
+        <CenterOfMass>0.000000000 0.000000000 0.401524776 </CenterOfMass>
+        <Inertia>0.082626508 0.082801919 0.002745059 0.000000000 0.000000000 0.000000000 </Inertia>
+      </MassProperties>
+      <GeometryFile name="Arm_1-1.step" type="STEP"/>
+      <VisualProperties>
+        <Ambient a="1.000000000" b="0.709803922" g="0.490196078" r="0.039215686"/>
+        <Diffuse a="1.000000000" b="0.709803922" g="0.490196078" r="0.039215686"/>
+        <Specular a="1.000000000" b="0.709803922" g="0.490196078" r="0.039215686"/>
+        <Emissive a="1" b="0" g="0" r="0"/>
+        <Shininess>0.5</Shininess>
+      </VisualProperties>
+    </Part>
+    <Part name="Base-1__&lt;Arm_1>-&lt;Mirror1>" uid="JFD*:*58de8152ff5a144944b4cbbd">
+      <ModelUnits length="millimeter" mass="kilogram"/>
+      <MassProperties>
+        <Mass>0.803696349</Mass>
+        <CenterOfMass>0.013357214 -0.046566913 0.583597837 </CenterOfMass>
+        <Inertia>0.001036746 0.000680184 0.001233251 0.000000000 0.000000000 0.000000000 </Inertia>
+      </MassProperties>
+      <GeometryFile name="Base_1___Arm_1___Mirror1_.step" type="STEP"/>
+      <VisualProperties>
+        <Ambient a="1.000000000" b="0.168627451" g="0.168627451" r="1.000000000"/>
+        <Diffuse a="1.000000000" b="0.168627451" g="0.168627451" r="1.000000000"/>
+        <Specular a="1.000000000" b="0.168627451" g="0.168627451" r="1.000000000"/>
+        <Emissive a="1" b="0" g="0" r="0"/>
+        <Shininess>0.5</Shininess>
+      </VisualProperties>
+    </Part>
+    <Part name="Arm_2-1" uid="JFH*:*58de8152ff5a144944b4cbbd">
+      <ModelUnits length="millimeter" mass="kilogram"/>
+      <MassProperties>
+        <Mass>2.62148495</Mass>
+        <CenterOfMass>0.000000000 -0.000000000 0.400000000 </CenterOfMass>
+        <Inertia>0.081755306 0.081840335 0.002671210 0.000000000 0.000000000 0.000000000 </Inertia>
+      </MassProperties>
+      <GeometryFile name="Arm_2-1.step" type="STEP"/>
+      <VisualProperties>
+        <Ambient a="1.000000000" b="0.000000000" g="0.549019608" r="1.000000000"/>
+        <Diffuse a="1.000000000" b="0.000000000" g="0.549019608" r="1.000000000"/>
+        <Specular a="1.000000000" b="0.000000000" g="0.549019608" r="1.000000000"/>
+        <Emissive a="1" b="0" g="0" r="0"/>
+        <Shininess>0.5</Shininess>
+      </VisualProperties>
+    </Part>
+  </Parts>
+</SimscapeMultibodyImportXML>

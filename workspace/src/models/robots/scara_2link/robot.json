@@ -1,0 +1,42 @@
+{
+  "name": "scara_2link",
+  "description": "2-link SCARA (Adaptive Concurrent project). CAD: Onshape export of the SolidWorks model (18-Dec-2026, joint 2 mate Arm_1 -> Arm_2).",
+  "n_joints": 2,
+  "systems": [
+    "SCARA2Link",
+    "SCARA2LinkMultibody",
+    "SCARA2LinkCAD"
+  ],
+  "params_fcn": "scara_mb_params",
+  "replay_model": "scara_2link_replay",
+  "replay_joints": [
+    "Revolute1",
+    "Revolute2"
+  ],
+  "cad_xml": "cad/SCARA_2_Link.xml",
+  "cad_sign": [
+    1,
+    1
+  ],
+  "cad_offset": [
+    0,
+    -1.5707963267948966
+  ],
+  "plant_model": "scara_2link_plant",
+  "plant_joints": [
+    "Revolute1",
+    "Revolute2"
+  ],
+  "plant_q0": [
+    "config.sim.var.init_cond.ang_pos(1)",
+    "config.sim.var.init_cond.ang_pos(2)"
+  ],
+  "plant_dq0": [
+    "config.sim.var.init_cond.ang_vel(1)",
+    "config.sim.var.init_cond.ang_vel(2)"
+  ],
+  "plant_damping": [
+    "config.robot_plant.dyn.D1",
+    "config.robot_plant.dyn.D2"
+  ]
+}
