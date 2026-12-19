@@ -37,8 +37,7 @@ for k = 1:numel(systems)
     end
 
     % 3. Run
-    run_sim(config);
-    out = evalin('base', 'out');
+    out = run_sim(config);
     runs{k} = sim_signals(out, config, char(systems(k)));
 end
 

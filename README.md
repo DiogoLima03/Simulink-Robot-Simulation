@@ -106,15 +106,56 @@ Every Robot variant has the same interface: **Inport `Tau`** (joint torques / fo
 **Outport `States`** = `[q; dq]`.
 
 ## Running simulations
-Minimal script (from `workspace/`):
+Every experiment script has the same four parts. **Template for a new experiment**: copy it into
+`workspace/experiments/<robot>/run_sim_<robot>_<name>.m`, then fill in the modes and parameters.
+
 ```matlab
+%% Experiment: <what this experiment does>
+%% 1. Clear
+clearvars; close all; clc;
+
+%% 2. Config
 config = default_config();
-config.sim.mode.system     = SystemSym.SCARA2LinkCAD;      % modes first
-config.sim.mode.controller = ControllerType.NonLinearFL;
+
+% custom modes:
+% ...
+
 config = apply_sim_config(config, 'default_params');
-config.sim.var.sim_time    = 5;                            % parameters after
-run_sim(config);
+% custom parameters:
+% ...
+
+%% 3. Run
+out = run_sim(config);
+
+%% 4. Save
+outFile = setup_results(mfilename('fullpath'));
+save(outFile, 'out', 'config');
+log_saved_result(outFile);
 ```
+
+What each part does:
+1. **Clear**: removes old variables, figures and Command Window text, so nothing from an earlier run is mixed in.
+2. **Config**
+   - `default_config()` sets every **mode** to its default (which variant of each block is active).
+   - **custom modes** (before `apply_sim_config`): what this experiment changes, e.g.
+     `config.sim.mode.system = SystemSym.SCARA2LinkCAD;`, `config.sim.mode.controller = ControllerType.NonLinearFL;`
+   - `apply_sim_config` selects the variants in `simulink_main` and runs `default_params.mlx`, which fills in all
+     the **parameters** (some depend on the modes, so the modes come first).
+   - **custom parameters** (after `apply_sim_config`, otherwise `default_params` overwrites them), e.g.
+     `config.sim.var.sim_time = 5;`
+3. **Run**: `run_sim` runs `simulink_main` and returns the output `out` (also put in the base workspace for the
+   model buttons). With `config.sim.autoPlot = true` (default) it opens the plots (states, errors, inputs) and,
+   for a robot, the 2D / 3D animations by itself.
+4. **Save**: `setup_results` only makes the file name, `workspace/results/<script name>.mat`
+   (`setup_results(mfilename('fullpath'), true)` adds a date/time, so runs are not overwritten). `save` writes
+   `out` and `config` (always keep the config: it says how the result was made; add other variables if needed).
+   `log_saved_result` prints where it was saved. Later: `load(...)`, `newest_result('<script name>')` or
+   `plot_runs('<file>.mat')`.
+
+**Comparing runs** (several simulations in one script): set `config.sim.autoPlot = false;` in each run, keep
+`S{k} = sim_signals(out, config, 'label');`, and call `plot_runs(S{:})` once at the end
+(see `scara2Link/run_sim_scara2Link_compare.m`).
+
 Examples in `experiments/`:
 - `scara2Link/run_sim_scara2Link_simulink.m`: SCARA from its equations, feedback linearisation, trajectory.
 - `scara2Link/run_sim_scara2Link_multibody.m`: same, plant simulated by the parametric Simscape Multibody model.
@@ -125,12 +166,7 @@ Examples in `experiments/`:
 
 **Organisation:** one folder per robot or plant you simulate, `experiments/<robot>/`, with its run scripts
 inside (`run_sim_<robot>_<variant>.m`, `run_hw_<robot>_<test>.m`). `startup` puts all subfolders of `experiments/`
-on the path. New experiment: copy a script into the folder of its robot. Save results with
-```matlab
-outFile = setup_results(mfilename('fullpath'), true);   % true = timestamped file name
-save(outFile, 'out', 'config');  log_saved_result(outFile);
-```
-Load the newest result of an experiment later with `newest_result`.
+on the path. New experiment: the template above, or copy a script from the folder of its robot.
 
 Useful `config.sim` switches (`default_config.m`): `autoPlot`, `autoPlot3D`, `saveLastSim`
 (`results/last_simulation_run.mat`), `multibodyLiveView` (Mechanics Explorer during the run; heavy, off by default).

@@ -19,22 +19,9 @@ config = apply_sim_config(config, 'default_params');
 % ...
 
 %% 3. Run 
-run_sim(config);
-out = evalin('base', 'out');
-plotData = extract_plot_data(out, config);
-assignin('base', 'plotData', plotData);       % for the model buttons (Plot x, Plot Errors, 3D Animation)
+out = run_sim(config);
 
 %% 4. Save
 outFile = setup_results(mfilename('fullpath'), true);
 save(outFile, 'out', 'config');
 log_saved_result(outFile);
-
-% question do we need to close an open animation window at the start and do
-% we need this lines after the run?:
-% plotData = extract_plot_data(out, config);
-% assignin('base', 'plotData', plotData);       % for the model buttons (Plot x, Plot Errors, 3D Animation)
-% also can we make this simpler?:
-% run_sim(config);
-% out = evalin('base', 'out');
-% like this:
-% out = run_sim(config); ??? (same for run_hw if needed)

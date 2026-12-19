@@ -1,7 +1,8 @@
-function run_sim(config, mdl)
+function out = run_sim(config, mdl)
 %RUN_SIM Run the model in normal simulation mode, put 'out' in the base workspace and call plotting_results.
-%   run_sim(config)                  runs simulink_main
-%   run_sim(config, 'other_model')   runs another model with the same interface
+%   out = run_sim(config)                  runs simulink_main, returns the simulation output
+%   out = run_sim(config, 'other_model')   runs another model with the same interface
+%   run_sim(config)                        also fine: 'out' is in the base workspace as well
 %   Stop time: config.sim.var.sim_time (10 s if it is not set).
     arguments
         config (1,1) struct
@@ -25,6 +26,7 @@ function run_sim(config, mdl)
     end
     simOut = sim(mdl, args{:});
     assignin('base', 'out', simOut);
+    out = simOut;
 
     % Trigger plotting/saving via plotting_results (also puts 'plotData' in Base Workspace)
     if (isfield(config.sim, 'autoPlot') && config.sim.autoPlot) || ...

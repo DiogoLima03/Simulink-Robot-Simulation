@@ -21,8 +21,7 @@ config = apply_sim_config(config, 'default_params');
 % ...
 
 %% 3. Run
-run_sim(config);
-out = evalin('base', 'out');
+out = run_sim(config);
 
 %% 4. Save
 outFile = setup_results(mfilename('fullpath'), true);
