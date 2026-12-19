@@ -119,7 +119,8 @@ Examples in `experiments/`:
 - `scara2Link/run_sim_scara2Link_simulink.m`: SCARA from its equations, feedback linearisation, trajectory.
 - `scara2Link/run_sim_scara2Link_multibody.m`: same, plant simulated by the parametric Simscape Multibody model.
 - `scara2Link/run_sim_scara2Link_CAD.m`: same, plant simulated from the CAD (masses and inertias from the CAD).
-- `run_sim_spring_example.m`: mass-spring-damper, open loop, sequence of force sines.
+- `scara2Link/run_sim_scara2Link_compare.m`: the three SCARA plants in one comparison plot.
+- `linMassSpring/run_sim_spring_example.m`: mass-spring-damper, open loop, sequence of force sines.
 - `run_hw_nominal.m`: hardware run.
 
 **Organisation:** one folder per robot or plant you simulate, `experiments/<robot>/`, with its run scripts
@@ -135,14 +136,42 @@ Useful `config.sim` switches (`default_config.m`): `autoPlot`, `autoPlot3D`, `sa
 (`results/last_simulation_run.mat`), `multibodyLiveView` (Mechanics Explorer during the run; heavy, off by default).
 
 ## Plots and 3D replay
-`plotting_results(out, config)` (called by `run_sim`):
-- **Standard 2D plots** for every system of the `scara_2link` robot (the `systems` list of its `robot.json`):
-  `PlotStatesEstDes` (x, x_est, x_d), `PlotError` (error signals), `PlotInput` (joint torques),
-  `Animate2LinkSCARA` (planar animation). The data comes from `extract_plot_data`.
-  For other plants it only saves; write your own plots (see `run_sim_spring_example`).
-- **3D replay** (`config.sim.autoPlot3D`): `Animate3D(plotData or out, config)` replays the joint positions on the
-  robot's 3D model (Mechanics Explorer, one window at a time). It works for any run of a robot, including runs of
-  the equation model and hardware runs. The "3D Animation" button in `simulink_main` does the same.
+`plotting_results(out, config)` (called by `run_sim` when `config.sim.autoPlot` is true) opens, for **every** plant:
+
+| Figure | Content |
+|---|---|
+| States | positions and velocities: `x`, `x_est`, `x_d` |
+| Errors | `e = x - x_d`, `e_dot`, integral error (when the controller logs `e_i`) |
+| Inputs | forces / torques `u`, the actuator reference, saturation limits (one tile per actuator) |
+
+These come from the generic plotting system in `src/plot/`:
+- `S = sim_signals(out, config, 'label')` puts any run in a common form (any number of states; missing signals,
+  e.g. no observer or no state reference, become NaN and are not drawn).
+- `plot_runs(S)` draws the three figures. `plot_runs(..., 'Figures', 'states')` draws only some of them.
+- `signal_names.m`: symbols and units per system (`q` [rad] and `\tau` [N m] for the SCARA, `x` [m] and `F` [N] for
+  the mass-spring). **Add a case for a new system**, otherwise it uses `x_1 ..`, `u_1 ..` without units.
+- `plot_style.m`: one place for colours, tones, line widths and line styles.
+
+**Colours and styles.** One colour per joint / actuator (the same for its position, velocity, error and input);
+`x` full colour, `x_est` darker, `x_d` lighter. Click a legend entry to hide / show a line.
+
+**Comparing runs** (same number of states; different systems, controllers, parameters...):
+```matlab
+plot_runs(S1, S2, S3)                          % S = sim_signals(out, config, 'label')
+plot_runs('run_a.mat', 'run_b.mat')            % saved results (out + config) in workspace/results
+```
+Each run gets its own line style (`-`, `--`, `:`, `-.`, then the same with markers), so at most 8 runs per plot.
+Example: `experiments/scara2Link/run_sim_scara2Link_compare.m` (equations vs Multibody vs CAD plant).
+
+**SCARA extras:** `Animate2LinkSCARA` (planar animation) and `extract_plot_data` (`plotData`, used by the older
+`PlotStatesEstDes` / `PlotError` / `PlotInput`, still available).
+
+**3D replay** (`config.sim.autoPlot3D`): `Animate3D(plotData or out, config)` replays the joint positions on the
+robot's 3D model (Mechanics Explorer, one window at a time), for every system listed in a `robot.json` (including
+runs of the equation model and hardware runs).
+
+**Buttons in `simulink_main`** (after a run): Plot x, x_est and x_d / Plot errors / Plot input (`plot_runs`),
+2D animation, 3D animation (`Animate3D`), hardware view.
 
 ## Hardware runs
 `run_hw(config)` builds the model (only when it changed), loads it on the board, connects in External mode and
@@ -160,8 +189,9 @@ See `experiments/run_hw_nominal.m`.
    (or `add_enum_value('SystemSym', 'MyPlant', 'comment')`), then `bdclose all; clear all`.
 2. In `simulink_main/Robot`, add a subsystem with Inport `Tau` and Outport `States`, and set its
    Variant control to `SystemSymSel == SystemSym.MyPlant`.
-3. Add its parameters to `default_params.mlx` (a section under `if config.sim.mode.system == SystemSym.MyPlant`).
-4. Select it with `config.sim.mode.system = SystemSym.MyPlant`.
+3. Add its symbols and units to `src/plot/signal_names.m` (for the plots).
+4. Add its parameters to `default_params.mlx` (a section under `if config.sim.mode.system == SystemSym.MyPlant`).
+5. Select it with `config.sim.mode.system = SystemSym.MyPlant`.
 
 **New controller / reference / observer:** same pattern: an enum value (`ControllerType`, `RefGeneration`,
 `StateObservability`), a variant subsystem with the same ports as its siblings, its parameters in

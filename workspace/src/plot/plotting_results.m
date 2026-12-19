@@ -4,14 +4,12 @@ function plotData = plotting_results(out, config)
         config (1,1) struct
     end
 
-    % The standard plots (PlotStatesEstDes, PlotError, PlotInput, Animate2LinkSCARA) are written
-    % for the 2-link SCARA (2 joints, 4 states). They run for every system that belongs to the
-    % scara_2link robot folder (robot.json "systems": equations, Multibody, CAD plant, ...).
-    % Other plants: only the save step below.
+    % plot_runs (states, errors, inputs) works for every plant. The SCARA also gets plotData
+    % (extract_plot_data) for its 2D animation, the 3D replay and the model buttons.
     isScara = ~isfield(config.sim.mode, 'system') || ...
         strcmp(robot_for_system(config.sim.mode.system), 'scara_2link');
 
-    % 1. Extract normalized signals into plotData struct
+    % 1. Extract normalized signals into plotData struct (SCARA)
     plotData = struct();
     if isScara
         plotData = extract_plot_data(out, config);
@@ -29,14 +27,13 @@ function plotData = plotting_results(out, config)
 
     % 3. Automatically open plots if autoPlot is enabled
     if isfield(config.sim, 'autoPlot') && config.sim.autoPlot
+        try
+            plot_runs(sim_signals(out, config));
+        catch err
+            fprintf(2, '%s plots skipped: %s\n', project_tag(), err.message);
+        end
         if isScara
-            PlotStatesEstDes(plotData);
-            PlotError(plotData, config);
-            PlotInput(plotData, config);
             Animate2LinkSCARA(plotData, config);
-        else
-            fprintf('%s autoPlot: the standard plots are for the scara_2link robot, skipped for SystemSym.%s.\n', ...
-                project_tag(), char(config.sim.mode.system));
         end
         % 3D replay for any system that belongs to a robot folder (robot.json "systems")
         if isfield(config.sim, 'autoPlot3D') && config.sim.autoPlot3D && ...

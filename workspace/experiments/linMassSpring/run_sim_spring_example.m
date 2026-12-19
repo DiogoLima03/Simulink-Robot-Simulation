@@ -12,7 +12,7 @@ config = default_config();
 config.sim.mode.system        = SystemSym.LinMassSpring;
 config.sim.mode.controller    = ControllerType.Feedthrough;     % reference -> force
 config.sim.mode.refGeneration = RefGeneration.SineSequence;
-config.sim.autoPlot           = false;                          % standard plots are for the SCARA
+config.sim.autoPlot           = true;                           % plot_runs: x / x_est / x_d, errors, force
 config.sim.saveLastSim        = false;
 config = apply_sim_config(config, 'default_params');
 
